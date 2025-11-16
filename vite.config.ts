@@ -53,6 +53,24 @@
     build: {
       target: 'esnext',
       outDir: 'build',
+      // Raise the warning limit slightly and add manual chunking to split large vendor bundles.
+      chunkSizeWarningLimit: 800, // in KB — tune as needed
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id) return;
+            if (id.includes('node_modules')) {
+              if (id.includes('react') || id.includes('react-dom')) return 'vendor-react';
+              if (id.includes('lucide-react')) return 'vendor-icons';
+              if (id.includes('recharts')) return 'vendor-recharts';
+              if (id.includes('sonner')) return 'vendor-sonner';
+              if (id.includes('@radix-ui')) return 'vendor-radix-ui';
+              if (/(motion|framer-motion)/.test(id)) return 'vendor-motion';
+              return 'vendor';
+            }
+          },
+        },
+      },
     },
     server: {
       port: 3000,

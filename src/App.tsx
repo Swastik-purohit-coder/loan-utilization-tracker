@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { Login } from './components/auth/login';
 import { MobileNav } from './components/navigation/mobile-nav';
 import { Dashboard } from './components/dashboard/dashboard';
@@ -8,7 +8,7 @@ import { ReviewSubmissions } from './components/officer/review-submissions';
 import { LoanStatusTracker } from './components/beneficiary/loan-status-tracker';
 import { ImpactStories } from './components/beneficiary/impact-stories';
 import { AssetMap } from './components/geo-intelligence/asset-map';
-import { TransparencyDashboard } from './components/analytics/transparency-dashboard';
+const TransparencyDashboard = lazy(() => import('./components/analytics/transparency-dashboard').then(mod => ({ default: mod.TransparencyDashboard })));
 import { Profile } from './components/profile/profile';
 import { Toaster } from './components/ui/sonner';
 
@@ -89,7 +89,11 @@ export default function App() {
       
       case 'analytics':
         if (currentUser.userType === 'officer' || currentUser.userType === 'agency') {
-          return <TransparencyDashboard />;
+          return (
+            <Suspense fallback={<div>Loading analytics...</div>}>
+              <TransparencyDashboard />
+            </Suspense>
+          );
         }
         break;
       
