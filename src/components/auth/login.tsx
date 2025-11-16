@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Shield, Building } from 'lucide-react';
-import nidhiSetuLogo from 'figma:asset/1654d2a5a7e9d946c65a8394c19bf3b64ecba770.png';
+import nidhiSetuLogo from '../../assets/1654d2a5a7e9d946c65a8394c19bf3b64ecba770.png';
 
 interface LoginProps {
   onLogin: (userType: 'beneficiary' | 'agency' | 'officer', userData: any) => void;

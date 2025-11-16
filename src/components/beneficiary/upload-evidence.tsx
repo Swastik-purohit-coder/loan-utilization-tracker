@@ -27,7 +27,7 @@ import {
   Edit,
   ArrowRight
 } from 'lucide-react';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { AntiFraudChecks } from '../fraud-prevention/anti-fraud-checks';
 
 interface UploadEvidenceProps {
